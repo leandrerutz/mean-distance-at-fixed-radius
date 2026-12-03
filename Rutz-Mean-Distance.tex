@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Average distance at fixed radius in graphs without induced stars},pdfauthor={Leandre Rutz},pdfsubject={Extremal graph theory}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\mean}{\overline d}
+\newcommand{\pairs}[1]{\binom{#1}{2}}
+\title{Average distance at fixed radius in graphs\\ without induced stars}
+\author{Leandre Rutz}
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A conjecture in the AutoGraphForge catalogue bounds the average distance of a connected claw-free graph by $13/9$ times its radius. Two copies of $K_6$ sharing one vertex violate the bound. We prove that this is the unique counterexample of minimum order and that counterexamples exist at every positive radius. More generally, among finite connected graphs of radius $r$ with no induced $K_{1,s+1}$, the supremum of the average distance is $2r-1/s$ for every $s\ge 2$. The proof applies Tur\'an's theorem to pairs of vertices at distance $2r$.
+\end{abstract}
+
+\section{The catalogue conjecture}
+
+Let $G$ be a finite, simple, connected graph of order $n\ge2$. Write $d(u,v)$ for the length of a shortest path, $r(G)=\min_u\max_v d(u,v)$ for the radius, and
+\[
+  \mean(G)=\frac{1}{\pairs n}\sum_{\{u,v\}\subseteq V(G)}d(u,v)
+\]
+for the average distance over unordered pairs of distinct vertices. A \emph{claw} is an induced copy of $K_{1,3}$.
+
+The dataset accompanying Pastorek's AutoGraphForge paper~\cite{pastorek} lists the following conjecture as record \texttt{a2aa5481}~\cite{record}. In equivalent form, it asserts that every connected claw-free graph satisfies
+\begin{equation}
+  \mean(G)\le \tfrac{13}{9}\,r(G).                        \label{eq:conj}
+\end{equation}
+The project tested its surviving conjectures against a collection containing all connected graphs on at most nine vertices~\cite{pastorek}.
+
+\begin{proposition}\label{prop:example}
+Let $B$ consist of two copies of $K_6$ sharing exactly one vertex, with no further edges. Then $B$ is claw-free, $r(B)=1$, and $\mean(B)=16/11$.
+\end{proposition}
+
+\begin{proof}
+The shared vertex $c$ is universal. Its neighbors form two disjoint cliques, so at most two of them are pairwise nonadjacent. The neighbors of each other vertex form a clique. Among the $55$ unordered pairs, $30$ are edges and the $5\cdot5=25$ pairs in opposite cliques have distance two. Thus
+\[
+   \mean(B)=\frac{30+2\cdot25}{55}=\frac{16}{11}
+            =\frac{13}{9}+\frac1{99}. \qedhere
+\]
+\end{proof}
+
+The graph $B$ is a windmill graph. Its mean distance also follows by setting $(\eta,k,l)=(2,5,1)$ in Kooij's formula for generalized windmills~\cite[Theorem~4]{kooij}. That formula predates the catalogue conjecture. Extremal total distance at prescribed order and radius has been studied by Das and Nadjafi-Arani~\cite{das}. We bound the number of pairs at distance $2r$ in graphs without induced stars.
+
+\section{A sharp bound at fixed radius}
+
+For integers $s\ge2$ and $N\ge1$, let $t_s(N)$ denote the number of edges of the complete $s$-partite graph on $N$ vertices whose part sizes differ by at most one. Empty parts are allowed.
+
+\begin{theorem}\label{thm:main}
+For each $r\ge1$ and $s\ge2$,
+\[
+ \sup\{\mean(G): r(G)=r,\ G\text{ contains no induced }K_{1,s+1}\}
+ =2r-\frac1s .
+\]
+More precisely, every such graph of order $n\ge2$ satisfies
+\begin{equation}
+ \mean(G)\le 2r-1+\frac{t_s(n-1)}{\pairs n}
+ \le 2r-1+\left(1-\frac1s\right)\frac{n-1}{n}
+ < 2r-\frac1s.                                            \label{eq:finite}
+\end{equation}
+For $r=1$ the first bound is attained at every order $n\ge2$.
+\end{theorem}
+
+\begin{proof}
+Choose a center $c$ and form a graph $H$ on $V(G)$ by joining pairs whose distance in $G$ is exactly $2r$. The vertex $c$ is isolated in $H$. Suppose $x_1,\ldots,x_{s+1}$ form a clique in $H$. Since each $x_i$ lies within distance $r$ of $c$, a path through $c$ shows that all $x_i$ are at distance exactly $r$ from $c$. For each $i$, let $u_i$ be the first neighbor of $c$ on a shortest $c$--$x_i$ path. If $u_i=u_j$, then $d(x_i,x_j)\le 2r-2$. If $u_i u_j$ is an edge, then $d(x_i,x_j)\le 2r-1$. Hence the $u_i$ are distinct and pairwise nonadjacent. Together with $c$ they induce the forbidden star.
+
+It follows from Tur\'an's theorem~\cite[Theorem~7.1.1]{diestel} that $H-c$ has at most $t_s(n-1)$ edges. Every other pair of vertices is at distance at most $2r-1$. Summing over all pairs gives the first inequality in~\eqref{eq:finite}. The second follows from $t_s(N)\le(1-1/s)N^2/2$.
+
+For radius one, take a universal vertex $c$ and split the other $n-1$ vertices into $s$ disjoint cliques of sizes differing by at most one. Only $c$ can have mutually nonadjacent neighbors from different cliques, and there are at most $s$ of them. The pairs at distance two are precisely the $t_s(n-1)$ pairs in different cliques. This gives equality in the first bound, and letting the common clique size grow gives the stated supremum for $r=1$.
+
+For $r\ge2$, take $s$ copies of $K_{k+1}$ sharing just their common vertex $c$. For each vertex $v\ne c$ in these cliques attach a path of length $r-2$ starting at $v$. At its other end attach a clique containing $k$ new vertices, called terminals. If $r=2$, attach this clique directly at $v$. All additions for different $v$ use disjoint new vertices. The neighbors of $c$ form $s$ cliques. At each other vertex the neighborhood is the union of at most two cliques, so the graph contains no induced $K_{1,s+1}$.
+
+Every terminal is at distance $r$ from $c$. Terminals from different original cliques have distance $2r$, since every path between them meets $c$. Thus the radius is exactly $r$. Terminals attached to distinct vertices in the same original clique have distance $2r-1$, since those attachment vertices are adjacent. There are $sk^2$ terminals and $1+sk(r-1)$ other vertices. As $k\to\infty$, the proportion of all pairs that are terminal pairs from different original cliques tends to $1-1/s$. The proportion from distinct attachments in the same original clique tends to $1/s$. All distances are bounded by $2r$, so the mean tends to
+\[
+     (1-1/s)\,2r+(1/s)(2r-1)=2r-1/s. \qedhere
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:sharp}
+For every radius $r\ge1$ there are claw-free counterexamples to~\eqref{eq:conj}. The least constant $C$ for which $\mean(G)\le C\,r(G)$ holds for every connected claw-free graph is $2$.
+\end{corollary}
+\begin{proof}
+At $s=2$ the supremum is $2r-1/2>13r/9$ for every positive integer $r$. Dividing by $r$ gives a supremum of $2-1/(2r)$ at fixed radius, which tends to $2$ as $r\to\infty$.
+\end{proof}
+
+For a concrete radius-two example, take $s=2$ and $k=4$ in the construction. The $41$ vertices give $100,144,320,256$ unordered pairs at distances $1,2,3,4$, respectively. Their mean is $593/205>26/9$.
+
+\section{The minimum order}
+
+\begin{theorem}\label{thm:min}
+Every counterexample to~\eqref{eq:conj} has at least $11$ vertices. Up to isomorphism, $B$ is the only counterexample on $11$ vertices.
+\end{theorem}
+
+\begin{proof}
+Assume $n\le11$. If $r=1$, Theorem~\ref{thm:main} gives
+\[
+   \mean(G)\le 1+\frac{\lfloor(n-1)^2/4\rfloor}{\pairs n}.
+\]
+For $n\le9$ this is at most $1+(n-1)/(2n)\le13/9$, and at $n=10$ it is $1+20/45=13/9$. At $n=11$, a counterexample needs more than $(4/9)\cdot55$ pairs at distance two, hence at least $25$. The upper bound is exactly $25$. The equality case of Tur\'an's theorem forces $H-c=K_{5,5}$ in the proof of Theorem~\ref{thm:main}. Since $c$ is universal, the remaining vertices in $G$ form two disjoint copies of $K_5$. This recovers $B$.
+
+For $r=2$, take a breadth-first spanning tree $T$ rooted at a center. Its distances dominate those in $G$. The $N=n-1$ vertices other than the root are partitioned into branches of orders $a_1,\ldots,a_b$, each consisting of a root neighbor and its children. An edge splitting a tree into parts of orders $a$ and $n-a$ lies on $a(n-a)$ unordered paths. Summing these contributions over the $b$ root edges and the $N-b$ leaf edges gives
+\[
+ \sum_{\{u,v\}}d_T(u,v)=\sum_{i=1}^{b}a_i(n-a_i)+(N-b)N
+  =N(2n-1)-\sum_{i=1}^{b}(N+a_i^2).
+\]
+Since $N\le10$, one has $N+a_i^2\ge 2\sqrt N\,a_i\ge(3/5)N a_i$. Using $\sum_i a_i=N$ and dividing by $\pairs n$ gives $\mean(G)\le 14/5-4/(5n)<26/9$.
+
+Finally, every connected graph of order $n$ has mean distance at most $(n+1)/3$. To see this, pass to a spanning tree and remove a leaf. The distances from that leaf, in increasing order, are bounded termwise by $1,\ldots,n-1$, since a shortest path visits all intermediate distances. Removing the leaf preserves the remaining distances, so induction bounds the sum by $\sum_{j=2}^n\binom j2=\binom{n+1}{3}$. Thus if $r\ge3$ and $n\le11$, the mean is at most $4<13r/9$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{das} K. C. Das and M. J. Nadjafi-Arani, On maximum Wiener index of trees and graphs with given radius, \emph{J. Comb. Optim.} \textbf{34} (2017), 574--587. \href{https://doi.org/10.1007/s10878-016-0092-y}{doi:10.1007/s10878-016-0092-y}.
+\bibitem{diestel} R. Diestel, \emph{Graph Theory}, 5th ed., Graduate Texts in Mathematics 173, Springer, 2017. \href{https://doi.org/10.1007/978-3-662-53622-3}{doi:10.1007/978-3-662-53622-3}.
+\bibitem{kooij} R. Kooij, On generalized windmill graphs, \emph{Linear Algebra Appl.} \textbf{565} (2019), 25--46. \href{https://doi.org/10.1016/j.laa.2018.11.025}{doi:10.1016/j.laa.2018.11.025}.
+\bibitem{pastorek} J. Pastorek, AutoGraphForge: Towards Automated Graph Theory Discovery, 2026. \href{https://arxiv.org/abs/2609.03478}{arXiv:2609.03478}.
+\bibitem{record} J. Pastorek, \emph{AutoGraphForge}, public conjecture dataset, record \texttt{a2aa5481}, commit \texttt{4d1a8af}. \href{https://github.com/JanPastorek/AutoGraphForge/blob/4d1a8afc99447cacd2328cca20e47b6493e8dbc5/results/survivors_by_touch.txt\#L3161}{Catalogue statement, line 3161}.
+\end{thebibliography}
+
+\end{document}
